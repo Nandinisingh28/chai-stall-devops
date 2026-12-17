@@ -15,7 +15,8 @@ db = client["chai_stall"]
 MENU = {
     "Masala Chai": 20,
     "Ginger Chai": 25,
-    "Cardamom Chai": 30
+    "Cardamom Chai": 30,
+    "Chocolate Chai": 40
 }
 
 HTML = """
