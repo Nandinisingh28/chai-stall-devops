@@ -1,0 +1,35 @@
+
+services:
+  app:
+    image: chai-stall:v1.0
+    build: .
+    container_name: chai-stall-app
+    ports:
+      - "5008:5000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - chai-network
+
+  mongo:
+    image: mongo:7
+    container_name: chai-stall-db
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - chai-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  chai-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
